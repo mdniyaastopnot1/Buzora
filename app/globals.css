@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 240 20% 98%;
+  --foreground: 240 10% 8%;
+  --card: 0 0% 100%;
+  --card-foreground: 240 10% 8%;
+  --border: 240 12% 90%;
+  --input: 240 12% 90%;
+  --ring: 245 82% 60%;
+  --muted: 240 8% 96%;
+  --muted-foreground: 240 6% 40%;
+  --accent: 240 10% 94%;
+  --accent-foreground: 240 10% 10%;
+}
+
+.dark {
+  --background: 240 18% 5%;
+  --foreground: 0 0% 98%;
+  --card: 240 18% 8%;
+  --card-foreground: 0 0% 98%;
+  --border: 240 12% 16%;
+  --input: 240 12% 16%;
+  --ring: 245 82% 60%;
+  --muted: 240 12% 11%;
+  --muted-foreground: 240 5% 65%;
+  --accent: 240 14% 12%;
+  --accent-foreground: 0 0% 98%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+  background-image: radial-gradient(circle at top, rgba(79, 70, 229, 0.2), transparent 30%);
+}
+
+a {
+  @apply transition-colors;
+}

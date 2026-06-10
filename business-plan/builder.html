@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Plan Builder - BUZORA</title>
+    <link rel="stylesheet" href="builder.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-content">
+            <div class="logo">
+                <img src="/images/logo.JPG" alt="Buzora logo">
+                <a href="/main/index.html">Buzora</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/social/feed.html">Feed</a></li>
+                <li><a href="/mentor-match/mentor-match.html">Find Mentor</a></li>
+                <li><a href="/business-plan/builder.html">Business Plan</a></li>
+                <li><a href="/pitch-practice/pitch.html">Pitch Practice</a></li>
+                <li><a href="/dashboard/startup-dashboard.html">Dashboard</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="builder-container">
+        <div class="sidebar">
+            <h2>Your Business Plan</h2>
+            <div class="progress-indicator">
+                <div class="progress-bar" id="progressBar"></div>
+                <span id="progressText">0% Complete</span>
+            </div>
+            
+            <ul class="section-nav">
+                <li class="active" data-section="executive"><span class="check">✓</span> Executive Summary</li>
+                <li data-section="problem"><span class="check">✓</span> Problem Statement</li>
+                <li data-section="solution"><span class="check">✓</span> Solution</li>
+                <li data-section="market"><span class="check">✓</span> Market Analysis</li>
+                <li data-section="business-model"><span class="check">✓</span> Business Model</li>
+                <li data-section="marketing"><span class="check">✓</span> Marketing Strategy</li>
+                <li data-section="financial"><span class="check">✓</span> Financial Projections</li>
+                <li data-section="team"><span class="check">✓</span> Team</li>
+            </ul>
+            
+            <button class="btn-export" onclick="exportBusinessPlan()">📄 Export as PDF</button>
+            <button class="btn-save" onclick="saveProgress()">💾 Save Progress</button>
+        </div>
+        
+        <div class="main-content">
+            <div class="section active" id="executive">
+                <h1>Executive Summary</h1>
+                <p class="hint">Provide a brief overview of your business. This should be compelling and concise.</p>
+                
+                <div class="form-group">
+                    <label>Company Name</label>
+                    <input type="text" id="companyName" placeholder="e.g., TechStart Solutions">
+                </div>
+                
+                <div class="form-group">
+                    <label>Tagline</label>
+                    <input type="text" id="tagline" placeholder="e.g., Revolutionizing education with AI">
+                </div>
+                
+                <div class="form-group">
+                    <label>Mission Statement</label>
+                    <textarea id="mission" rows="3" placeholder="What is your company's purpose?"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Vision Statement</label>
+                    <textarea id="vision" rows="3" placeholder="Where do you see your company in 5-10 years?"></textarea>
+                </div>
+                
+                <div class="ai-assist">
+                    <button class="btn-ai" onclick="getAISuggestion('executive')">✨ Get AI Suggestions</button>
+                    <div id="aiSuggestion-executive" class="ai-output"></div>
+                </div>
+                
+                <button class="btn-next" onclick="nextSection('problem')">Next: Problem Statement →</button>
+            </div>
+            
+            <div class="section" id="problem">
+                <h1>Problem Statement</h1>
+                <p class="hint">What problem are you solving? Who faces this problem?</p>
+                
+                <div class="form-group">
+                    <label>What is the problem?</label>
+                    <textarea id="problemDescription" rows="4" placeholder="Describe the pain point your target customers face..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Who has this problem?</label>
+                    <input type="text" id="targetAudience" placeholder="e.g., College students in Tier 2 cities">
+                </div>
+                
+                <div class="form-group">
+                    <label>How big is this problem? (Market size)</label>
+                    <input type="text" id="marketSize" placeholder="e.g., 50 million people in India">
+                </div>
+                
+                <div class="form-group">
+                    <label>Current solutions and their limitations</label>
+                    <textarea id="currentSolutions" rows="3" placeholder="What alternatives exist and why are they inadequate?"></textarea>
+                </div>
+                
+                <div class="ai-assist">
+                    <button class="btn-ai" onclick="getAISuggestion('problem')">✨ Get AI Suggestions</button>
+                    <div id="aiSuggestion-problem" class="ai-output"></div>
+                </div>
+                
+                <div class="button-group">
+                    <button class="btn-prev" onclick="prevSection('executive')">← Previous</button>
+                    <button class="btn-next" onclick="nextSection('solution')">Next: Solution →</button>
+                </div>
+            </div>
+            
+            <div class="section" id="solution">
+                <h1>Your Solution</h1>
+                <p class="hint">How does your product/service solve the problem?</p>
+                
+                <div class="form-group">
+                    <label>Product/Service Description</label>
+                    <textarea id="productDescription" rows="4" placeholder="Describe what you're building..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Key Features</label>
+                    <div id="featureList">
+                        <div class="feature-item">
+                            <input type="text" placeholder="Feature 1" class="feature-input">
+                            <button onclick="removeFeature(this)">✕</button>
+                        </div>
+                    </div>
+                    <button class="btn-add" onclick="addFeature()">+ Add Feature</button>
+                </div>
+                
+                <div class="form-group">
+                    <label>Unique Value Proposition (What makes you different?)</label>
+                    <textarea id="uvp" rows="3" placeholder="Why should customers choose you over competitors?"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Technology Stack (if applicable)</label>
+                    <input type="text" id="techStack" placeholder="e.g., React, Node.js, MongoDB, AWS">
+                </div>
+                
+                <div class="ai-assist">
+                    <button class="btn-ai" onclick="getAISuggestion('solution')">✨ Get AI Suggestions</button>
+                    <div id="aiSuggestion-solution" class="ai-output"></div>
+                </div>
+                
+                <div class="button-group">
+                    <button class="btn-prev" onclick="prevSection('problem')">← Previous</button>
+                    <button class="btn-next" onclick="nextSection('market')">Next: Market Analysis →</button>
+                </div>
+            </div>
+            
+            <div class="section" id="market">
+                <h1>Market Analysis</h1>
+                <p class="hint">Understanding your market is crucial for success.</p>
+                
+                <div class="form-group">
+                    <label>Total Addressable Market (TAM)</label>
+                    <input type="text" id="tam" placeholder="e.g., $5 billion">
+                </div>
+                
+                <div class="form-group">
+                    <label>Serviceable Addressable Market (SAM)</label>
+                    <input type="text" id="sam" placeholder="e.g., $500 million">
+                </div>
+                
+                <div class="form-group">
+                    <label>Serviceable Obtainable Market (SOM)</label>
+                    <input type="text" id="som" placeholder="e.g., $50 million in Year 3">
+                </div>
+                
+                <div class="form-group">
+                    <label>Target Customer Persona</label>
+                    <textarea id="customerPersona" rows="4" placeholder="Age, income, location, pain points, buying behavior..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Main Competitors</label>
+                    <textarea id="competitors" rows="3" placeholder="List 3-5 main competitors and their strengths/weaknesses..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Market Trends</label>
+                    <textarea id="trends" rows="3" placeholder="What trends support your business idea?"></textarea>
+                </div>
+                
+                <div class="ai-assist">
+                    <button class="btn-ai" onclick="getAISuggestion('market')">✨ Get AI Suggestions</button>
+                    <div id="aiSuggestion-market" class="ai-output"></div>
+                </div>
+                
+                <div class="button-group">
+                    <button class="btn-prev" onclick="prevSection('solution')">← Previous</button>
+                    <button class="btn-next" onclick="nextSection('business-model')">Next: Business Model →</button>
+                </div>
+            </div>
+            
+            <div class="section" id="business-model">
+                <h1>Business Model</h1>
+                <p class="hint">How will you make money?</p>
+                
+                <div class="form-group">
+                    <label>Revenue Model</label>
+                    <select id="revenueModel">
+                        <option value="">Select Revenue Model</option>
+                        <option value="subscription">Subscription</option>
+                        <option value="transaction">Transaction Fee</option>
+                        <option value="marketplace">Marketplace Commission</option>
+                        <option value="saas">SaaS (Per seat/Per feature)</option>
+                        <option value="advertising">Advertising</option>
+                        <option value="freemium">Freemium</option>
+                        <option value="ecommerce">E-commerce</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Pricing Strategy</label>
+                    <textarea id="pricing" rows="3" placeholder="Describe your pricing tiers, packages, or fee structure..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Customer Acquisition Cost (CAC)</label>
+                    <input type="text" id="cac" placeholder="e.g., ₹500 per customer">
+                </div>
+                
+                <div class="form-group">
+                    <label>Customer Lifetime Value (LTV)</label>
+                    <input type="text" id="ltv" placeholder="e.g., ₹5,000">
+                </div>
+                
+                <div class="form-group">
+                    <label>Unit Economics</label>
+                    <textarea id="unitEconomics" rows="3" placeholder="Break down the economics of a single transaction or customer..."></textarea>
+                </div>
+                
+                <div class="ai-assist">
+                    <button class="btn-ai" onclick="getAISuggestion('business-model')">✨ Get AI Suggestions</button>
+                    <div id="aiSuggestion-business-model" class="ai-output"></div>
+                </div>
+                
+                <div class="button-group">
+                    <button class="btn-prev" onclick="prevSection('market')">← Previous</button>
+                    <button class="btn-next" onclick="nextSection('marketing')">Next: Marketing →</button>
+                </div>
+            </div>
+            
+            <div class="section" id="marketing">
+                <h1>Marketing & Sales Strategy</h1>
+                <p class="hint">How will you acquire and retain customers?</p>
+                
+                <div class="form-group">
+                    <label>Marketing Channels</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" value="social"> Social Media</label>
+                        <label><input type="checkbox" value="content"> Content Marketing</label>
+                        <label><input type="checkbox" value="seo"> SEO</label>
+                        <label><input type="checkbox" value="paid"> Paid Ads</label>
+                        <label><input type="checkbox" value="email"> Email Marketing</label>
+                        <label><input type="checkbox" value="influencer"> Influencer Marketing</label>
+                        <label><input type="checkbox" value="partnership"> Partnerships</label>
+                        <label><input type="checkbox" value="events"> Events & Webinars</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Go-to-Market Strategy</label>
+                    <textarea id="gtmStrategy" rows="4" placeholder="Describe your launch plan and initial customer acquisition strategy..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Sales Process</label>
+                    <textarea id="salesProcess" rows="3" placeholder="How will customers buy from you? (Online, direct sales, partners, etc.)"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Customer Retention Strategy</label>
+                    <textarea id="retention" rows="3" placeholder="How will you keep customers engaged and reduce churn?"></textarea>
+                </div>
+                
+                <div class="ai-assist">
+                    <button class="btn-ai" onclick="getAISuggestion('marketing')">✨ Get AI Suggestions</button>
+                    <div id="aiSuggestion-marketing" class="ai-output"></div>
+                </div>
+                
+                <div class="button-group">
+                    <button class="btn-prev" onclick="prevSection('business-model')">← Previous</button>
+                    <button class="btn-next" onclick="nextSection('financial')">Next: Financials →</button>
+                </div>
+            </div>
+            
+            <div class="section" id="financial">
+                <h1>Financial Projections</h1>
+                <p class="hint">Project your revenue, costs, and funding needs.</p>
+                
+                <div class="form-group">
+                    <label>Initial Capital Required</label>
+                    <input type="text" id="initialCapital" placeholder="e.g., ₹20 lakhs">
+                </div>
+                
+                <div class="form-group">
+                    <label>Funding Sources</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" value="bootstrapped"> Bootstrapped</label>
+                        <label><input type="checkbox" value="friends"> Friends & Family</label>
+                        <label><input type="checkbox" value="angel"> Angel Investors</label>
+                        <label><input type="checkbox" value="vc"> Venture Capital</label>
+                        <label><input type="checkbox" value="loan"> Bank Loan</label>
+                        <label><input type="checkbox" value="grants"> Government Grants</label>
+                    </div>
+                </div>
+                
+                <h3>3-Year Revenue Projection</h3>
+                <table class="projection-table">
+                    <thead>
+                        <tr>
+                            <th>Year</th>
+                            <th>Revenue</th>
+                            <th>Costs</th>
+                            <th>Profit/Loss</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Year 1</td>
+                            <td><input type="text" id="revenue1" placeholder="₹"></td>
+                            <td><input type="text" id="costs1" placeholder="₹"></td>
+                            <td><input type="text" id="profit1" placeholder="₹" disabled></td>
+                        </tr>
+                        <tr>
+                            <td>Year 2</td>
+                            <td><input type="text" id="revenue2" placeholder="₹"></td>
+                            <td><input type="text" id="costs2" placeholder="₹"></td>
+                            <td><input type="text" id="profit2" placeholder="₹" disabled></td>
+                        </tr>
+                        <tr>
+                            <td>Year 3</td>
+                            <td><input type="text" id="revenue3" placeholder="₹"></td>
+                            <td><input type="text" id="costs3" placeholder="₹"></td>
+                            <td><input type="text" id="profit3" placeholder="₹" disabled></td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="form-group">
+                    <label>Key Assumptions</label>
+                    <textarea id="assumptions" rows="3" placeholder="List key assumptions behind your projections..."></textarea>
+                </div>
+                
+                <div class="ai-assist">
+                    <button class="btn-ai" onclick="getAISuggestion('financial')">✨ Get AI Suggestions</button>
+                    <div id="aiSuggestion-financial" class="ai-output"></div>
+                </div>
+                
+                <div class="button-group">
+                    <button class="btn-prev" onclick="prevSection('marketing')">← Previous</button>
+                    <button class="btn-next" onclick="nextSection('team')">Next: Team →</button>
+                </div>
+            </div>
+            
+            <div class="section" id="team">
+                <h1>Team</h1>
+                <p class="hint">Who is building this company?</p>
+                
+                <div id="teamMembers">
+                    <div class="team-member-form">
+                        <h3>Founder/Co-Founder 1</h3>
+                        <input type="text" placeholder="Name" class="member-name">
+                        <input type="text" placeholder="Role/Title" class="member-role">
+                        <textarea placeholder="Background & Expertise" rows="2" class="member-bio"></textarea>
+                    </div>
+                </div>
+                <button class="btn-add" onclick="addTeamMember()">+ Add Team Member</button>
+                
+                <div class="form-group">
+                    <label>Hiring Plan</label>
+                    <textarea id="hiringPlan" rows="3" placeholder="What roles do you need to hire in the next 12-24 months?"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Advisors/Mentors</label>
+                    <textarea id="advisors" rows="2" placeholder="List any advisors or mentors supporting your venture..."></textarea>
+                </div>
+                
+                <div class="ai-assist">
+                    <button class="btn-ai" onclick="getAISuggestion('team')">✨ Get AI Suggestions</button>
+                    <div id="aiSuggestion-team" class="ai-output"></div>
+                </div>
+                
+                <div class="button-group">
+                    <button class="btn-prev" onclick="prevSection('financial')">← Previous</button>
+                    <button class="btn-complete" onclick="completePlan()">✓ Complete Business Plan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="builder.js"></script>
+</body>
+</html>

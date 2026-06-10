@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Mentor Matching - BUZORA</title>
+    <link rel="stylesheet" href="mentor-match.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-content">
+            <div class="logo">
+                <img src="/images/logo.JPG" alt="Buzora logo">
+                <a href="/main/index.html">Buzora</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/social/feed.html">Feed</a></li>
+                <li><a href="/mentor-match/mentor-match.html">Find Mentor</a></li>
+                <li><a href="/business-plan/builder.html">Business Plan</a></li>
+                <li><a href="/pitch-practice/pitch.html">Pitch Practice</a></li>
+                <li><a href="/dashboard/startup-dashboard.html">Dashboard</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>AI-Powered Mentor Matching</h1>
+        
+        <div class="match-wizard">
+            <div class="step active" id="step1">
+                <h2>Tell us about your startup</h2>
+                <div class="form-group">
+                    <label>Industry/Sector</label>
+                    <select id="industry">
+                        <option value="">Select Industry</option>
+                        <option value="tech">Technology</option>
+                        <option value="fintech">FinTech</option>
+                        <option value="ecommerce">E-Commerce</option>
+                        <option value="healthcare">Healthcare</option>
+                        <option value="education">EdTech</option>
+                        <option value="food">Food & Beverage</option>
+                        <option value="marketing">Digital Marketing</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Current Stage</label>
+                    <select id="stage">
+                        <option value="">Select Stage</option>
+                        <option value="idea">Just an Idea</option>
+                        <option value="mvp">Building MVP</option>
+                        <option value="launched">Launched</option>
+                        <option value="growth">Scaling/Growth</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>What do you need help with?</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" value="fundraising"> Fundraising</label>
+                        <label><input type="checkbox" value="product"> Product Development</label>
+                        <label><input type="checkbox" value="marketing"> Marketing Strategy</label>
+                        <label><input type="checkbox" value="legal"> Legal & Compliance</label>
+                        <label><input type="checkbox" value="hiring"> Team Building</label>
+                        <label><input type="checkbox" value="sales"> Sales & Growth</label>
+                    </div>
+                </div>
+                
+                <button class="btn-primary" onclick="findMentors()">Find My Perfect Mentor</button>
+            </div>
+            
+            <div class="step" id="step2">
+                <h2>AI-Matched Mentors</h2>
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>AI is analyzing your profile and matching you with the best mentors...</p>
+                </div>
+                
+                <div id="mentorResults" class="mentor-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="mentor-match.js"></script>
+</body>
+</html>

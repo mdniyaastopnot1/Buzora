@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resources</title>
+    <link rel="stylesheet" href="/Resources/resources.css">
+    <!-- 🔥 Load Firebase SDK (Bundled Version) -->
+    <script src="https://www.gstatic.com/firebasejs/11.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore-compat.js"></script>
+
+    <!-- ✅ Load Your Scripts After Firebase -->
+    <script src="firebase-config.js"></script>
+    <script src="resources.js"></script>
+    
+</head>
+<body>
+    <header>
+        <h1>Resource Hub</h1>
+    </header>
+    <main>
+        <div class="resource-container" id="resource-list">
+            <div class="resource-card">
+                <h3>Digital marketing</h3>
+                <button onclick="window.location.href ='/Resources/digital-marketing/digital_marketing_business.html'">Visit</button>
+            </div>
+            <div class="resource-card">
+                <h3>Event organizing</h3>
+                <button onclick="window.location.href ='/Resources/event organizing/event_organizing_business.html'">Visit</button>
+            </div>
+            <div class="resource-card">
+                <h3>Food service</h3>
+                <button onclick="window.location.href ='/Resources/foodservice/food_service_business.html'">Visit</button>
+            </div>
+            <div class="resource-card">
+                <h3>Home tution</h3>
+                <button onclick="window.location.href ='/Resources/home tution/home_tutor_business.html'">Visit</button>
+            </div>
+            <div class="resource-card">
+                <h3>PC building</h3>
+                <button onclick="window.location.href ='/Resources/pc building/pc_building_business.html'">Visit</button>
+            </div>
+            <div id="startupQuestionsContainer"></div>
+            <div id="questionDetails" style="display: none;"></div>
+
+        </div>
+    </main>
+    <button class="post-resource-btn" onclick="window.location.href ='/Resources/userresource/userresource.html'">Post Resource</button>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "extends": ["next/core-web-vitals", "next/typescript"],
+  "ignorePatterns": [
+    "business-plan/**",
+    "Certificate/**",
+    "Feedback/**",
+    "login/**",
+    "main/**",
+    "mentor-match/**",
+    "pitch-practice/**",
+    "Resources/**",
+    "Testimonial/**"
+  ]
+}

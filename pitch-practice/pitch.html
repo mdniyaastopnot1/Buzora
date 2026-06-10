@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Pitch Practice - BUZORA</title>
+    <link rel="stylesheet" href="pitch.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-content">
+            <div class="logo">
+                <img src="/images/logo.JPG" alt="Buzora logo">
+                <a href="/main/index.html">Buzora</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/social/feed.html">Feed</a></li>
+                <li><a href="/mentor-match/mentor-match.html">Find Mentor</a></li>
+                <li><a href="/business-plan/builder.html">Business Plan</a></li>
+                <li><a href="/pitch-practice/pitch.html">Pitch Practice</a></li>
+                <li><a href="/dashboard/startup-dashboard.html">Dashboard</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="pitch-container">
+        <h1>🎤 AI Pitch Practice</h1>
+        <p class="subtitle">Practice your startup pitch and get instant AI-powered feedback</p>
+        
+        <div class="pitch-modes">
+            <div class="mode-card" onclick="selectMode('elevator')">
+                <h3>⚡ Elevator Pitch</h3>
+                <p>30 seconds</p>
+                <span>Perfect for quick introductions</span>
+            </div>
+            <div class="mode-card" onclick="selectMode('investor')">
+                <h3>💼 Investor Pitch</h3>
+                <p>5 minutes</p>
+                <span>Pitch to potential investors</span>
+            </div>
+            <div class="mode-card" onclick="selectMode('demo')">
+                <h3>🚀 Demo Day</h3>
+                <p>3 minutes</p>
+                <span>Showcase your product</span>
+            </div>
+        </div>
+        
+        <div class="practice-area" id="practiceArea" style="display: none;">
+            <div class="video-section">
+                <div class="video-container">
+                    <video id="videoPreview" autoplay muted></video>
+                    <canvas id="videoCanvas" style="display: none;"></canvas>
+                </div>
+                
+                <div class="controls">
+                    <button id="startBtn" class="btn-record" onclick="startRecording()">
+                        <span class="record-icon">●</span> Start Recording
+                    </button>
+                    <button id="stopBtn" class="btn-stop" onclick="stopRecording()" style="display: none;">
+                        <span class="stop-icon">■</span> Stop Recording
+                    </button>
+                    <div class="timer" id="timer">00:00</div>
+                </div>
+                
+                <div class="tips-box">
+                    <h4>💡 Tips for a Great Pitch</h4>
+                    <ul>
+                        <li>Start with a hook - grab attention in the first 5 seconds</li>
+                        <li>Clearly state the problem you're solving</li>
+                        <li>Show your solution and why it's unique</li>
+                        <li>Demonstrate traction (users, revenue, growth)</li>
+                        <li>Make a clear ask (investment, partnership, etc.)</li>
+                        <li>Maintain eye contact and speak clearly</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="feedback-section" id="feedbackSection" style="display: none;">
+                <h2>🤖 AI Analysis Complete</h2>
+                
+                <div class="score-overview">
+                    <div class="score-circle">
+                        <svg viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="45" fill="none" stroke="#e0e0e0" stroke-width="10"/>
+                            <circle id="scoreCircle" cx="50" cy="50" r="45" fill="none" stroke="#4caf50" stroke-width="10" 
+                                    stroke-dasharray="282.7" stroke-dashoffset="282.7" transform="rotate(-90 50 50)"/>
+                        </svg>
+                        <div class="score-text" id="overallScore">0</div>
+                    </div>
+                    <h3>Overall Score</h3>
+                </div>
+                
+                <div class="feedback-categories">
+                    <div class="category">
+                        <div class="category-header">
+                            <h4>📊 Content Quality</h4>
+                            <span class="score" id="contentScore">0/10</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress" id="contentProgress"></div>
+                        </div>
+                        <p class="feedback-text" id="contentFeedback"></p>
+                    </div>
+                    
+                    <div class="category">
+                        <div class="category-header">
+                            <h4>🗣️ Delivery & Communication</h4>
+                            <span class="score" id="deliveryScore">0/10</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress" id="deliveryProgress"></div>
+                        </div>
+                        <p class="feedback-text" id="deliveryFeedback"></p>
+                    </div>
+                    
+                    <div class="category">
+                        <div class="category-header">
+                            <h4>⏱️ Timing & Pacing</h4>
+                            <span class="score" id="timingScore">0/10</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress" id="timingProgress"></div>
+                        </div>
+                        <p class="feedback-text" id="timingFeedback"></p>
+                    </div>
+                    
+                    <div class="category">
+                        <div class="category-header">
+                            <h4>🎯 Structure & Clarity</h4>
+                            <span class="score" id="structureScore">0/10</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress" id="structureProgress"></div>
+                        </div>
+                        <p class="feedback-text" id="structureFeedback"></p>
+                    </div>
+                </div>
+                
+                <div class="detailed-feedback">
+                    <h3>Detailed Recommendations</h3>
+                    <div id="recommendations"></div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn-secondary" onclick="tryAgain()">Try Again</button>
+                    <button class="btn-primary" onclick="savePitch()">Save & Review Later</button>
+                    <button class="btn-primary" onclick="shareWithMentor()">Share with Mentor</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="pitch.js"></script>
+</body>
+</html>
